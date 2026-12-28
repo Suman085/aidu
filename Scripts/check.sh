@@ -23,17 +23,31 @@ status=0
 [ "$status" -eq 2 ] || fail "an unknown option should end with 2, not $status"
 
 echo "== With writing and the network forbidden by macOS"
-open="$("$aidu" --json)"
-closed="$(sandbox-exec -p '(version 1) (allow default) (deny network*) (deny file-write*)' "$aidu" --json)" \
-    || fail "it needs to write or to connect"
-python3 - "$open" "$closed" << 'END' || fail "the answer is different when writing and connecting are forbidden"
+# Here, and in a made-up home folder, because the Macs this runs on for every change have no AI apps.
+temporary="$(mktemp -d)"
+trap 'rm -r "$temporary"' EXIT
+made_up="$temporary/home"
+mkdir -p "$made_up/.claude/projects" "$made_up/.cache/whisper"
+head -c 20000000 /dev/urandom > "$made_up/.claude/projects/chat.jsonl"
+head -c 60000000 /dev/urandom > "$made_up/.cache/whisper/base.pt"
+for home in "$HOME" "$made_up"; do
+    export CFFIXED_USER_HOME="$home"
+    # At the same time, because other programs may be writing.
+    "$aidu" --json > "$temporary/open.json" &
+    sandbox-exec -p '(version 1) (allow default) (deny network*) (deny file-write*)' "$aidu" --json > "$temporary/closed.json" \
+        || fail "it needs to write or to connect"
+    wait $!
+    python3 - "$temporary/open.json" "$temporary/closed.json" << 'END' || fail "the answer is different when writing and connecting are forbidden"
 import json, sys
-open_report, closed_report = map(json.loads, sys.argv[1:])
+open_report, closed_report = (json.load(open(path)) for path in sys.argv[1:])
 print(f"{open_report['bytes']:,} bytes, and {closed_report['bytes']:,} when forbidden")
-# Other programs may write in between.
-assert abs(open_report["bytes"] - closed_report["bytes"]) <= 0.02 * max(1, open_report["bytes"])
+assert abs(open_report["bytes"] - closed_report["bytes"]) <= 0.01 * open_report["bytes"]
 assert [app["id"] for app in open_report["apps"]] == [app["id"] for app in closed_report["apps"]]
 END
+done
+"$aidu" whisper
+"$aidu" whisper | grep -q "^  60 MB  base$" || fail "a model of 60 MB was not counted as such"
+unset CFFIXED_USER_HOME
 
 echo "== Nothing in the code that deletes, writes or connects"
 if grep -rnE 'removeItem|trashItem|unlink|rmdir|rename\(|moveItem|copyItem|createFile|createDirectory|createSymbolicLink|\.write\(|FileHandle\(for(Writing|Updating)|O_(WRONLY|RDWR|CREAT)|truncate|URLSession|NWConnection|CFNetwork|socket\(|import Network' Sources; then
