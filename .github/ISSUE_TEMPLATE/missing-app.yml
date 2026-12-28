@@ -1,0 +1,27 @@
+name: An app is missing
+description: aidu doesn't know an AI app, or doesn't count one of its folders
+title: "Add "
+labels: [missing app]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Which app or tool?
+      placeholder: Its name, and a link if you have one
+    validations:
+      required: true
+  - type: textarea
+    id: folders
+    attributes:
+      label: Which folders does it use?
+      description: |
+        `du -sh ~/.example` shows how big a folder is. Leave out the names of your projects and anything else that is private.
+      placeholder: |
+        ~/.example: 3.1 GB, its models
+        ~/Library/Application Support/Example: 200 MB, chats and settings
+    validations:
+      required: true
+  - type: input
+    id: homebrew
+    attributes:
+      label: Its name in Homebrew, if it's there

@@ -1,0 +1,18 @@
+name: Something is wrong
+description: A size, a note or the program itself
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did aidu show, and what did you expect?
+      description: The output of `aidu <app>` helps. It names your folders, so look it over before you post it.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions of aidu and macOS
+      description: "`aidu --version; sw_vers -productVersion` prints both."
+    validations:
+      required: true

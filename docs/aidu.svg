@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" role="img" aria-label="AI takes 58.9 GB on this Mac, 12% of its disk. 15.6 GB is free." font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<rect x=".5" y=".5" width="719" height="459" rx="10" fill="#15181e" stroke="#343a46"/>
+<circle cx="22" cy="21" r="6" fill="#ff5f57"/><circle cx="42" cy="21" r="6" fill="#febc2e"/><circle cx="62" cy="21" r="6" fill="#28c840"/>
+<text x="26.0" y="62" textLength="8.6" fill="#8d95a3">$</text>
+<text x="43.2" y="62" textLength="34.4" fill="#d5d9e0">aidu</text>
+<text x="26.0" y="83" textLength="240.8" fill="#ffffff" font-weight="600">AI takes 58.9 GB on this Mac</text>
+<text x="266.8" y="83" textLength="301.0" fill="#d5d9e0">, 12% of its disk. 15.6 GB is free.</text>
+<text x="43.2" y="125" textLength="51.6" fill="#d5d9e0">Claude</text>
+<text x="215.2" y="125" textLength="60.2" fill="#ffffff" font-weight="600">30.1 GB</text>
+<rect x="292.6" y="114" width="344.0" height="13" rx="2" fill="#4cc2d8"/>
+<text x="43.2" y="146" textLength="94.6" fill="#d5d9e0">Antigravity</text>
+<text x="223.8" y="146" textLength="51.6" fill="#ffffff" font-weight="600">8.9 GB</text>
+<rect x="292.6" y="135" width="101.0" height="13" rx="2" fill="#4cc2d8"/>
+<text x="43.2" y="167" textLength="154.8" fill="#d5d9e0">Apple Intelligence</text>
+<text x="223.8" y="167" textLength="51.6" fill="#ffffff" font-weight="600">7.7 GB</text>
+<rect x="292.6" y="156" width="88.1" height="13" rx="2" fill="#4cc2d8"/>
+<text x="43.2" y="188" textLength="146.2" fill="#d5d9e0">ChatGPT and Codex</text>
+<text x="223.8" y="188" textLength="51.6" fill="#ffffff" font-weight="600">4.8 GB</text>
+<rect x="292.6" y="177" width="54.8" height="13" rx="2" fill="#4cc2d8"/>
+<text x="43.2" y="209" textLength="103.2" fill="#d5d9e0">Hugging Face</text>
+<text x="223.8" y="209" textLength="51.6" fill="#ffffff" font-weight="600">3.9 GB</text>
+<rect x="292.6" y="198" width="44.1" height="13" rx="2" fill="#4cc2d8"/>
+<text x="43.2" y="230" textLength="68.8" fill="#d5d9e0">OpenCode</text>
+<text x="223.8" y="230" textLength="51.6" fill="#ffffff" font-weight="600">1.7 GB</text>
+<rect x="292.6" y="219" width="19.3" height="13" rx="2" fill="#4cc2d8"/>
+<text x="43.2" y="251" textLength="43.0" fill="#d5d9e0">rembg</text>
+<text x="223.8" y="251" textLength="51.6" fill="#ffffff" font-weight="600">972 MB</text>
+<rect x="292.6" y="240" width="10.8" height="13" rx="2" fill="#4cc2d8"/>
+<text x="43.2" y="272" textLength="51.6" fill="#d5d9e0">5 more</text>
+<text x="223.8" y="272" textLength="51.6" fill="#ffffff" font-weight="600">767 MB</text>
+<rect x="292.6" y="261" width="8.6" height="13" rx="2" fill="#4cc2d8"/>
+<text x="26.0" y="314" textLength="369.8" fill="#d5d9e0">6.6 GB of it is caches and temporary files.</text>
+<text x="26.0" y="356" textLength="94.6" fill="#d5d9e0">aidu claude</text>
+<text x="146.4" y="356" textLength="249.4" fill="#8d95a3">what that is, and what can go</text>
+<text x="26.0" y="377" textLength="86.0" fill="#d5d9e0">aidu --all</text>
+<text x="146.4" y="377" textLength="189.2" fill="#8d95a3">the same for every app</text>
+<text x="26.0" y="398" textLength="103.2" fill="#d5d9e0">aidu --share</text>
+<text x="146.4" y="398" textLength="163.4" fill="#8d95a3">a few lines to post</text>
+<text x="26.0" y="440" textLength="662.2" fill="#8d95a3">From the maker of Mopup, which cleans this up: https://mopup.online/?ref=aidu</text>
+</svg>
