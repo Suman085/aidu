@@ -19,8 +19,8 @@ jobs:
       matrix:
         include:
           # With the oldest Xcode that can build it.
-          - { name: macOS 15, runner: macos-15, xcode: /Applications/Xcode_16.app }
-          - { name: macOS 15 on Intel, runner: macos-15-intel }
+          - { name: "macOS 15 on Intel, Xcode 16.0", runner: macos-15-intel, xcode: /Applications/Xcode_16.app }
+          - { name: macOS 15, runner: macos-15 }
           - { name: macOS 26, runner: macos-26 }
           - { name: macOS 27, runner: xcode-27 }
     name: ${{ matrix.name }}
