@@ -13,18 +13,22 @@ public enum Footprint {
     /// What the known apps take, and Apple Intelligence beside them. macOS takes its time to answer
     /// about that, so both are looked up at once. `program` is aidu itself, which does the asking.
     public static func measureEverything(askedBy program: URL?) -> Report {
-        let report = Mutex(Report(apps: []))
-        let bytes = Mutex<Int64?>(nil)
+        let found = Found()
         DispatchQueue.concurrentPerform(iterations: 2) { job in
             if job == 0 {
-                let found = measure(.current())
-                report.withLock { $0 = found }
+                let report = measure(.current())
+                found.report.withLock { $0 = report }
             } else if let program {
-                let found = AppleIntelligence.size(askedBy: program)
-                bytes.withLock { $0 = found }
+                let bytes = AppleIntelligence.size(askedBy: program)
+                found.appleIntelligence.withLock { $0 = bytes }
             }
         }
-        return AppleIntelligence.added(to: report.withLock { $0 }, bytes: bytes.withLock { $0 })
+        return AppleIntelligence.added(to: found.report.withLock { $0 }, bytes: found.appleIntelligence.withLock { $0 })
+    }
+
+    private final class Found: Sendable {
+        let report = Mutex(Report(apps: []))
+        let appleIntelligence = Mutex<Int64?>(nil)
     }
 
     /// Looks through the folders of every known app.
