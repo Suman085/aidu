@@ -46,7 +46,9 @@ assert [app["id"] for app in open_report["apps"]] == [app["id"] for app in close
 END
 done
 "$aidu" whisper
-"$aidu" whisper | grep -q "^  60 MB  base$" || fail "a model of 60 MB was not counted as such"
+counted="$("$aidu" --json whisper | python3 -c 'import json, sys; print(json.load(sys.stdin)["bytes"])')"
+taken=$(($(du -k "$made_up/.cache/whisper/base.pt" | cut -f1) * 1024))
+[ "$counted" -eq "$taken" ] || fail "a model takes $taken bytes on this disk, and aidu says $counted"
 unset CFFIXED_USER_HOME
 
 echo "== Nothing in the code that deletes, writes or connects"
