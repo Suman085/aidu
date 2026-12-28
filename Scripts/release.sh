@@ -14,9 +14,12 @@ identity="$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer 
 [ -n "$identity" ] || { echo "No Developer ID certificate in the keychain" >&2; exit 1; }
 
 mkdir -p dist
+builds=()
 for arch in arm64 x86_64; do
-    swift build -c release --arch "$arch" --scratch-path ".build/$arch"
+    swift build -c release --arch "$arch" --scratch-path ".build/$arch" &
+    builds+=($!)
 done
+for build in "${builds[@]}"; do wait "$build"; done
 lipo -create -output dist/aidu \
     "$(swift build -c release --arch arm64 --scratch-path .build/arm64 --show-bin-path)/aidu" \
     "$(swift build -c release --arch x86_64 --scratch-path .build/x86_64 --show-bin-path)/aidu"

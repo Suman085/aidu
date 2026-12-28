@@ -54,10 +54,10 @@ public struct Command: Equatable, Sendable {
         or changes anything, and it never goes online.
 
           aidu            what each app takes
-          aidu claude     one app, part by part: what it is, where it is and what can go
-          aidu --all      every app, part by part
-          aidu --json     for scripts and agents, with sizes in bytes
-          aidu --share    a few lines to post, with nothing but app names and sizes
+          aidu claude     one app: what it keeps, where, and what can go
+          aidu --all      the same for every app
+          aidu --json     the same for scripts and agents, with sizes in bytes
+          aidu --share    a few lines to post: app names and sizes, nothing else
 
           aidu --help     this text
           aidu --version  \(version)

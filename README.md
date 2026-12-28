@@ -2,7 +2,7 @@
 
 See what AI takes on your Mac's disk: Claude, ChatGPT, Cursor, Ollama and 66 more, part by part.
 
-<img src="docs/aidu.svg" width="720" alt="aidu in a terminal. AI takes 58.9 GB on this Mac, 12% of its disk: Claude 30.1 GB, Antigravity 8.9 GB, Apple Intelligence 7.7 GB, ChatGPT and Codex 4.8 GB, Hugging Face 3.9 GB, OpenCode 1.7 GB, rembg 972 MB, and 5 more 767 MB. 6.6 GB of it is caches and temporary files.">
+<img src="docs/aidu.svg" width="720" alt="aidu in a terminal. AI takes 58.5 GB on this Mac, 12% of its disk: Claude 29.7 GB, Antigravity 8.9 GB, Apple Intelligence 7.7 GB, ChatGPT and Codex 4.8 GB, Hugging Face 3.9 GB, OpenCode 1.7 GB, rembg 972 MB, and 5 more 767 MB. 6.2 GB of it is caches and temporary files.">
 
 It's `du` for AI. It only looks: it never deletes or changes anything, and it never goes online.
 
@@ -24,36 +24,37 @@ It needs macOS 15 or later, on Apple silicon or Intel.
 
 ## Use
 
-| Command | What you get |
-| --- | --- |
-| `aidu` | What each app takes |
-| `aidu claude` | One app, part by part: what it is, where it is and what can go |
-| `aidu --all` | Every app, part by part |
-| `aidu --json` | The same for scripts and agents, with sizes in bytes |
-| `aidu --share` | A few lines to post, with nothing but app names and sizes |
+```
+aidu            what each app takes
+aidu claude     one app: what it keeps, where, and what can go
+aidu --all      the same for every app
+aidu --json     the same for scripts and agents, with sizes in bytes
+aidu --share    a few lines to post: app names and sizes, nothing else
+```
 
 This is the start of what `aidu claude` says on my Mac:
 
 ```
-Claude takes 30.1 GB.
+Claude takes 29.7 GB.
 
   12.5 GB  Virtual machine
-           The small Linux computer that Cowork runs code in. To delete it,
-           choose Help › Troubleshooting › Delete Cowork VM Bundle and Restart
-           in the Claude app. Files kept only inside it are lost, and Claude
-           downloads it again when it needs it.
+           The small Linux computer that Cowork runs code in. To
+           delete it, choose Help › Troubleshooting › Delete Cowork
+           VM Bundle and Restart in the Claude app. Files kept only
+           inside it are lost, and Claude downloads it again when it
+           needs it.
            ~/Library/Application Support/Claude/vm_bundles
 
    5.9 GB  Claude Code conversations
-           Claude Code deletes them once they're 30 days old, except those from
-           the Claude app, which stay until you delete them. To give those a
-           limit too, ask Claude to set desktopSessionCleanupPeriodDays in your
-           settings.
+           Claude Code deletes them once they're 30 days old, except
+           those from the Claude app, which stay until you delete
+           them. To give those a limit too, ask Claude to set
+           desktopSessionCleanupPeriodDays in your settings.
            ~/.claude/projects
 
-   5.4 GB  Temporary files
-           What Claude Code made while it worked. macOS removes what hasn't been
-           used for a few days.
+   5.0 GB  Temporary files
+           What Claude Code made while it worked. macOS removes what
+           hasn't been used for a few days.
            /private/tmp/claude-501
 ```
 
@@ -75,7 +76,7 @@ If you moved a folder, aidu follows links and these settings: `CLAUDE_CONFIG_DIR
 - Worktrees and packages inside your own projects, even if an agent made them.
 - VS Code itself, and browsers with AI built in. Most of what they keep has nothing to do with AI.
 - Command-line tools installed with npm or pip. What they keep in your home folder is counted.
-- Folders on another disk, and what Draw Things and MacWhisper from the App Store keep. macOS shows that only to programs with Full Disk Access, so aidu leaves it alone unless your terminal has it. Either way, it tells you.
+- Folders on another disk, and what Draw Things and MacWhisper from the App Store keep. macOS shows that only to programs with Full Disk Access, so aidu leaves it out unless your terminal has that. When it leaves something out, it says so.
 
 ### The apps it knows
 
